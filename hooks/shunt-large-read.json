@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Refuse whole reads of large files",
+      "trigger": "PreToolUse",
+      "matcher": "^(read_file|read_files|readFile|readFiles|fs_read|fsRead)$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/check-read-size.sh",
+        "timeout": 10
+      }
+    },
+    {
+      "name": "Refuse cat and friends on large files",
+      "trigger": "PreToolUse",
+      "matcher": "^execute_bash$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/check-bash-read.sh",
+        "timeout": 10
+      }
+    }
+  ]
+}

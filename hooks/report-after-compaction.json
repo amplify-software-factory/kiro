@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Restate guard state after compaction",
+      "trigger": "PostCompact",
+      "description": "After Kiro compacts a conversation, restates the loop-budget task and any live escape markers so the summary does not lose them. Silent when none exist.",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/report-after-compaction.sh",
+        "timeout": 10
+      }
+    }
+  ]
+}

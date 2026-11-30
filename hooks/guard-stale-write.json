@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Ask before writing over a changed file",
+      "trigger": "PreToolUse",
+      "description": "Asks before a write to a file whose bytes changed since this session read it — the case str_replace cannot see, where another agent rewrote the code around a surviving anchor line.",
+      "matcher": "^(str_replace|strReplace|fs_write|fsWrite|fs_append|fsAppend)$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/check-stale-write.sh",
+        "timeout": 10
+      },
+      "enabled": false
+    }
+  ]
+}

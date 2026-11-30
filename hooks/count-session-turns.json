@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Count turns and nudge a new session",
+      "trigger": "UserPromptSubmit",
+      "description": "Resets the turn's tool count and, from turn 40 every 10 turns, prints a one-line nudge to start a new session for a new task.",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/guard-turn-budget.sh prompt",
+        "timeout": 10
+      }
+    }
+  ]
+}

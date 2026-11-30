@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log what each turn cost",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node ./.kiro/scripts/log-reply-budget.mjs",
+        "timeout": 15
+      }
+    }
+  ]
+}

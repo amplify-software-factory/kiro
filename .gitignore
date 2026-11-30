@@ -1,0 +1,33 @@
+.DS_Store
+
+# Per-task override for the large-read guard. Local only — committing a raised value would
+# silently disable the guard for everyone. See .kiro/scripts/lib/read-guard.sh.
+read-guard-threshold
+
+# Per-task marker permitting a verification run, holding the reason. Local only — a committed
+# marker would disable the gate for everyone. See .kiro/scripts/check-verification-commands.sh.
+checks-enabled
+
+
+# Per-task marker permitting an unbounded web_fetch, holding the reason. Local only.
+# See .kiro/scripts/check-web-fetch-mode.sh.
+full-fetch-enabled
+
+# Per-turn reply and tool-output budget, written by the Stop hook. Local observation only.
+reply-budget.log
+# Per-session view of every file this session read or wrote, keyed by session id and path hash.
+# Written by the PostToolUse recorder and compared by the stale-write guard. Local and disposable —
+# deleting it costs one session's worth of collision detection and nothing else. Committing it
+# would be worse than useless: another machine's session ids describe files nobody here read.
+.file-state/
+
+# Current logical task and implementation/repair attempt for the bounded-loop guard. Local because
+# task identity exists only inside one working conversation.
+task-loop-budget
+
+# Atomic per-session/task counters written by the bounded-loop PreToolUse hook. Local and disposable.
+.loop-budget/
+
+# Per-task marker lifting the per-turn tool-call ceiling, holding the reason. Local only.
+# See .kiro/scripts/guard-turn-budget.sh.
+long-turn-enabled

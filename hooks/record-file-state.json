@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Record file state after a read or write",
+      "trigger": "PostToolUse",
+      "description": "Records this session's view of a file after every read and every write, so the stale-write guard has something to compare against. Half of a pair with guard-stale-write.",
+      "matcher": "^(read_file|readFile|read_files|readFiles|fs_read|fsRead|read_code|readCode|str_replace|strReplace|fs_write|fsWrite|fs_append|fsAppend)$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/record-file-state.sh",
+        "timeout": 10
+      },
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind the brevity cap every prompt",
+      "trigger": "UserPromptSubmit",
+      "description": "Prints a one-line reminder of the reply and thinking caps into context on every prompt. Zero credits; `reply-brevity.md` holds the rule.",
+      "action": {
+        "type": "command",
+        "command": "echo \"Brevity: reply 3 lines / ~50 words max, thinking 1 clause per step. Longer only if this prompt has #more or asks why/explain, or on bad news (reply-brevity.md).\"",
+        "timeout": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Refuse a check without a stated reason",
+      "trigger": "PreToolUse",
+      "matcher": "^execute_bash$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/check-verification-commands.sh",
+        "timeout": 10
+      }
+    }
+  ]
+}

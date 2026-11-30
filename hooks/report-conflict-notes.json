@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Report open agent-conflict notes",
+      "trigger": "SessionStart",
+      "description": "At session start, lists NOTE(agent-conflict) blocks that have no resolution row, so an agent joining the tree reads what is contested before editing. Silent when nothing is open.",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/report-conflict-notes.sh",
+        "timeout": 20
+      }
+    }
+  ]
+}

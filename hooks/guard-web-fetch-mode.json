@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Refuse an unbounded web fetch without a stated reason",
+      "trigger": "PreToolUse",
+      "matcher": "^web_fetch$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/check-web-fetch-mode.sh",
+        "timeout": 10
+      }
+    }
+  ]
+}

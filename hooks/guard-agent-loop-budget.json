@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Enforce bounded agent loops",
+      "trigger": "PreToolUse",
+      "description": "Atomically reserves sub-agent and semantic-review budget before delegated work begins.",
+      "matcher": "^invoke_sub_agent$",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/guard-agent-loop-budget.sh",
+        "timeout": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Refuse tool calls past the per-turn ceiling",
+      "trigger": "PreToolUse",
+      "description": "Counts tool calls in the current turn; past 60 refuses so the agent checkpoints with the user, unless .kiro/long-turn-enabled holds a fresh reason.",
+      "action": {
+        "type": "command",
+        "command": "./.kiro/scripts/guard-turn-budget.sh tool",
+        "timeout": 10
+      }
+    }
+  ]
+}
