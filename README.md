@@ -13,6 +13,9 @@ The standards assume one stack: Amplify Gen 2 backend, Astro + React web, React 
 
 ## Start a new project from this repo
 
+`npx create-amplify-software-factory <folder>` does steps 1 and 3 for this repo and the other template layers
+(backend, web, platform-config) at once, and commits the result. The steps below are the same work by hand.
+
 1. Clone it as the workspace's `.kiro/` and keep its history, so template updates merge cleanly later:
    `git clone git@github.com:amplify-software-factory/kiro.git .kiro`, then `git remote rename origin template`.
 2. Write your product: `steering/product.md`, and a shard in `steering/product-specs/` per area (`product.md` says
