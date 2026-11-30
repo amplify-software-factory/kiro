@@ -29,7 +29,7 @@ read, and clicking it opens the item it is about.
 
 ## Notification kinds
 
-Each kind is an on/off toggle in Settings → Notifications. A kind switched off creates nothing.
+Each kind is an on/off toggle in Settings → [Notifications](spec-settings.md#notifications). A kind switched off creates nothing.
 
 These five are **sample kinds**: they are the toggles the template backend stores (`NotificationPreferences`).
 A fork renames or replaces them with the kinds its features create, here and in the backend together.

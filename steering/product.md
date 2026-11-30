@@ -62,6 +62,8 @@ ends with its open questions.
 |---|---|
 | [`spec-organization-and-roles.md`](product-specs/spec-organization-and-roles.md) | Organization account, owner and admin, ownership transfer, member accounts and removal, roles, feature access, capabilities, approval abilities, default roles |
 | [`spec-notifications.md`](product-specs/spec-notifications.md) | Notifications page and bell, notification kinds, delivery channel, deep links |
+| [`spec-app-shell.md`](product-specs/spec-app-shell.md) | Left navigation, header, mobile tab bar |
+| [`spec-settings.md`](product-specs/spec-settings.md) | Account & Settings: profile, notifications, sign-in and security, organization pages, the member view and My access |
 
 ### Adding a shard
 
@@ -78,6 +80,6 @@ shard applies whether or not the request names it.
 
 | Editing | Load |
 |---|---|
-| `app/**`, `web/**` — any user-facing screen | `spec-organization-and-roles.md`, plus the shard that owns the screen |
+| `app/**`, `web/**` — any user-facing screen | `spec-app-shell.md` and `spec-organization-and-roles.md`, plus the shard that owns the screen |
 | `admin-console/**` — staff tooling | Not specified yet. Ask before building |
 | `backend/**` — schema, enums, auth rules | the shard owning that domain, since universal §3.5 makes the backend the owner of every shared enum |

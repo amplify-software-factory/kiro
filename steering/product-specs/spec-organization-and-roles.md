@@ -31,7 +31,7 @@ former owner becomes an Admin.
 
 ## Members
 
-Admins manage members in Settings → Team members: a list with photo, name and email. The owner is
+Admins manage members in [Settings](spec-settings.md#organization) → Team members: a list with photo, name and email. The owner is
 marked *Owner* and has no controls; every other member has a role dropdown, **Suspend** and **Remove**.
 Your own row is marked *You* and has no controls either: no one changes their own role, suspends
 or removes themselves (another admin or the owner does).
